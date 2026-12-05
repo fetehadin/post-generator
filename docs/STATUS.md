@@ -2,7 +2,61 @@
 
 A running log so either of us can catch up: what was done, where, the result, and what's next. Newest first. Updated at the end of every task.
 
-**Where we are:** Phase 7, private beta prep. Phases 3–6 demos passed on 4 Nov 2026. Live at https://voxlace.fetehadin.com, deployed on every merge to `main`. Since 10 Nov anyone with the link can try it as a guest or sign up without an invite. Since 19 Nov Nezira is a full partner (GitHub `Jennah198`, write access, server SSH), so each PR is reviewed by the other person, as BUILD_PLAN §2 says.
+**Where we are:** Phase 7, private beta prep. Phases 3–6 demos passed on 4 Nov 2026. Live at https://voxlace.fetehadin.com, deployed on every merge to `main`. Since 10 Nov anyone with the link can try it as a guest or sign up without an invite. Since 19 Nov Nezira is a full partner (GitHub `Jennah198`, write access, server SSH), so each PR is reviewed by the other person, as BUILD_PLAN §2 says. Last logged: #128 (3 Dec): timing per platform, attachments kept in the browser, the weekly plan.
+
+---
+
+## 2026-12-03: timing redesign, attachments in the browser, weekly plan (#119–#128)
+
+**Result: all merged and live.** Final counts (#128): backend 599 passed, frontend 348 passed.
+
+| PR | What | Requirement |
+|---|---|---|
+| #119 | Timing 2a, backend: each platform is timed International or Local, optional region chips, "who reads you" asked once. Migration 0022 only adds things (`platform_regions`, 24-value curves, `timing_mode`, `regions`, `audiences`) | FR-16, FR-33 |
+| #120 | Post now beside Approve; Telegram shows Connected by checking; no hint line under the box | FR-12, FR-36 |
+| #121 | Recent drafts and Recent chats fold away on the home screen, closed by default | FR-50 |
+| #122 | ADR 0003: attached files stay in the browser; pictures, a video or a PDF; the AI may read them | FR-58 |
+| #123 | Server picture storage dropped; drafts keep only an attachments list (replaces #109) | FR-58 |
+| #124 | Timing 2b: Profile's tab becomes Timing, International · Local per platform, region chips, best hours; "who reads you" as chips; old audience fields removed from the API | FR-16 |
+| #125 | Attach pictures, a video or a PDF in the message box, previewed on the draft | FR-58 |
+| #126 | "Who reads you" goes into the draft prompt | FR-33 |
+| #127 | Post to Telegram now sends the files; Copy, Download and Open in X copies the picture | FR-58 |
+| #128 | Weekly plan on the Calendar: posts per week per platform, "1 of 3 posted"; `GET`/`PUT /me/week-plan`, no migration | FR-54 |
+
+**Still open:**
+- The old columns `audience_places`, `audience_profession`, `goal` stay in the database and the export; drop them later, only with the owner's OK (#119, #124).
+- Telegram's regional curve is a labelled assumption, not measured data (#119).
+- Check on a real account: Post to Telegram now with files (#127) and the weekly plan count across a Monday (#128).
+
+---
+
+## 2026-11-27 to 11-30: chats, Amharic, pictures, Profile as settings, the new homepage (#103–#118)
+
+**Result: all merged and live.** Every PR here is merged to `main`. Pictures on the server (#109) were later replaced on 3 Dec by attachments that stay in the browser (#123, ADR 0003).
+
+| PR | What | Requirement |
+|---|---|---|
+| #103 | The logged-out homepage is prerendered into `dist/index.html` for Google's branding check | FR-37, FR-50 |
+| #104 | Rename, regenerate the title, pin, archive and delete a chat from the sidebar | FR-55 |
+| #105 | SRS: Amharic quality, "Write it in Amharic", and the blind test that picks the model | FR-56 |
+| #106 | Blind-test kit that picks the Amharic model and prompt | FR-56 |
+| #107 | ADR 0002 and FR-58: pictures on a draft until it is posted | FR-58 |
+| #108 | Hand edits save on approved posts, copy in the card bar, one-border focus, a ready alert when drafts finish | FR-10, FR-46 |
+| #109 | Pictures on a draft: backend and the bot's album | FR-58 |
+| #111 | Profile as a settings sidebar, a centred opening screen, a calm can't-open screen, neutral focus, copy on drafts | FR-53, FR-10 |
+| #112 | The calendar week fits the screen, the whole day at once, one-line cards | FR-13 |
+| #113 | A fixed top bar that names the page, a hairline once scrolled, no overscroll bounce | FR-50 |
+| #114 | One settings panel, a compact grouped list, placeholder bars while loading | FR-53 |
+| #115 | Each page's heading and controls live in the top bar, said once | FR-50 |
+| #116 | Profile floats as a settings window over the page you were on | FR-53 |
+| #117 | A product-tour homepage led by the motto; the guest box moves to `/try` | FR-50, FR-47 |
+| #118 | Workspace, sidebar and notification center redesign; colour by meaning; `/chats` page (Nezira) | FR-50 |
+
+**Tests at the end of the run** (#118): frontend 51 files, 327 tests, plus lint and build.
+
+**Still open:**
+- #109 noted two flaky checks in `test_guest.py` (an order check that sometimes flips, and a login check that needs `APP_ENV=test`).
+- Notification read/unread is kept in the browser only (#118).
 
 ---
 
@@ -260,7 +314,8 @@ Each is small. They're listed here instead of being fixed, to keep every PR to i
   - Backfilled thread titles are cut at 80 characters, but the app cuts at 60.
 
 **Docs**
-- NFR-14 kept its id but changed meaning. FR-41 still mentions "the editor". FR-45 doesn't state its gap numbers.
+- NFR-14 kept its id but changed meaning.
+- Done on 2 Dec: FR-45 now states its gap numbers (2 h X, 3 h Telegram, 4 h LinkedIn, matching `GAP` in `scheduling.py`). FR-41 no longer mentions "the editor" since its 19 Nov rewrite.
 
 **Local setup**
 - Done on 2 Nov (#53): backend tests now always use `<your database>_test` on the same server, created on the first run. Your dev database and its real posts are never touched.
